@@ -31,3 +31,19 @@ build/
 
 ### VS Code ###
 .vscode/
+
+/target
+/.idea
+*.iml
+*.log
+
+# Firebase
+serviceAccountKey.json
+
+# OS
+.DS_Store
+
+# Firebase / Google Cloud
+*.json
+serviceAccountKey.json
+src/main/resources/*.json
