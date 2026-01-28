@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: graphql-grpc-firebase
+  graphql:
+    path: /graphql
+    graphiql:
+      enabled: true   # Habilita UI para probar queries en http://localhost:8080/graphiql
+    schema:
+      locations: classpath:graphql/
+      printer:
+        enabled: true
+
+# gRPC server (lo encendemos en el Paso 4)
+grpc:
+  server:
+    port: 9090
+    reflection-service-enabled: true   # útil para debugging con Evans/Insomnia
+
+logging:
+  level:
+    org.springframework.graphql: INFO
+    com.stefhany: DEBUG

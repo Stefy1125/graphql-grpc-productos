@@ -1,0 +1,35 @@
+""" Consultas disponibles """
+type Query {
+  # Devuelve una lista paginada de productos
+  productos(limit: Int = 20, offset: Int = 0): [Producto!]!
+
+  # Busca un producto por ID
+  productoPorId(id: ID!): Producto
+}
+
+""" Operaciones de escritura """
+type Mutation {
+  # Crea un nuevo producto
+  crearProducto(input: ProductoInput!): Producto!
+
+  # Actualiza un producto existente
+  actualizarProducto(id: ID!, input: ProductoInput!): Producto!
+
+  # Elimina un producto por id y retorna true si se realizó
+  eliminarProducto(id: ID!): Boolean!
+}
+
+""" Recurso principal """
+type Producto {
+  id: ID!
+  nombre: String!
+  descripcion: String
+  precio: Float! # En GraphQL usamos Float; en Java puedes usar BigDecimal o Double
+}
+
+""" Datos de entrada para crear/actualizar """
+input ProductoInput {
+  nombre: String!
+  descripcion: String
+  precio: Float!
+}
